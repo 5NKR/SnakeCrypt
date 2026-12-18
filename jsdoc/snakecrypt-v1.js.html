@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>JSDoc: Source: snakecrypt-v1.js</title>
+
+        <script src="scripts/prettify/prettify.js"></script>
+        <script src="scripts/prettify/lang-css.js"></script>
+        <!--[if lt IE 9]>
+            <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+        <![endif]-->
+        <link
+            type="text/css"
+            rel="stylesheet"
+            href="styles/prettify-tomorrow.css"
+        />
+        <link
+            type="text/css"
+            rel="stylesheet"
+            href="styles/jsdoc-default.css"
+        />
+    </head>
+
+    <body>
+        <div id="main">
+            <h1 class="page-title">Source: snakecrypt-v1.js</h1>
+
+            <section>
+                <article>
+                    <pre
+                        class="prettyprint source linenums"
+                    ><code>export var V1;
+(function (V1) {
+    /**
+     * main codec class
+     **/
+    class SnakeCryptCodec {
+        /**
+         * the instance for this codec
+         */
+        static instance;
+        /**
+         * gets the instance for this codec
+         *
+         * @return this codec's instance
+         */
+        static getInstance(encoderMap, decoderMap) {
+            return (this.instance ??= new SnakeCryptCodec(
+                encoderMap,
+                decoderMap,
+            ));
+        }
+        /**
+         * delimiter used to separate encoded data chunks
+         **/
+        static SEPARATOR = "//";
+        /**
+         * encoder map for encoding input
+         **/
+        encoderMap;
+        /**
+         * decoder map for decoding output
+         **/
+        decoderMap;
+        /**
+         * instance constructor
+         *
+         * @param encoderMap an optional encoder map to use
+         * @param decoderMap an optional decoder map to use
+         **/
+        constructor(encoderMap, decoderMap) {
+            this.encoderMap = encoderMap ? encoderMap : new Map();
+            this.decoderMap = decoderMap ? decoderMap : new Map();
+            this.initialize();
+        }
+        /**
+         * initializes codec maps
+         **/
+        initialize() {
+            const charset = this.getCharset();
+            let base = 1;
+            for (let i = 0; i &lt; charset.length; i++) {
+                const character = charset[i];
+                const value = base.toString();
+                const position = i % 7;
+                let encoded = "";
+                switch (position) {
+                    case 0: {
+                        encoded = value.padStart(3, "0");
+                        break;
+                    }
+                    case 1: {
+                        encoded = `${value}0`;
+                        break;
+                    }
+                    case 2: {
+                        encoded = `${value}${value}`;
+                        break;
+                    }
+                    case 3: {
+                        encoded = `0${value}0`;
+                        break;
+                    }
+                    case 4: {
+                        encoded = `${value}0${value}`;
+                        break;
+                    }
+                    case 5: {
+                        encoded = `${value}${value}0`;
+                        break;
+                    }
+                    case 6: {
+                        encoded = `${value}${value}${value}`;
+                        base *= 2;
+                        break;
+                    }
+                }
+                this.put(character, encoded);
+            }
+        }
+        /**
+         * adds an entry to the snakecrypt codec
+         *
+         * @param key the original character
+         * @param value the character's encoded counterpart
+         **/
+        put(key, value) {
+            this.getEncoderMap().set(key, value);
+            this.getDecoderMap().set(value, key);
+        }
+        /**
+         * encodes a specified input
+         *
+         * @param text the input string to encode
+         *
+         * @return the encoded input string
+         **/
+        encode(text) {
+            const buffer = [];
+            for (let i = 0; i &lt; text.length; i++) {
+                const character = text.charAt(i);
+                const encodedChar = this.getEncoderMap().get(character);
+                if (encodedChar) {
+                    buffer.push(encodedChar.toString());
+                } else {
+                    buffer.push(character);
+                }
+            }
+            return buffer.join(SnakeCryptCodec.SEPARATOR);
+        }
+        /**
+         * decodes the specified input
+         *
+         * @param text the encoded snakecrypt string to decode
+         *
+         * @return the decoded output string
+         **/
+        decode(text) {
+            const buffer = [];
+            const stripped = text.split(SnakeCryptCodec.SEPARATOR);
+            for (let i = 0; i &lt; stripped.length; i++) {
+                const chunk = stripped[i];
+                const decodedChar = this.getDecoderMap().get(chunk);
+                if (decodedChar) {
+                    buffer.push(decodedChar);
+                } else {
+                    buffer.push(chunk);
+                }
+            }
+            return buffer.join("");
+        }
+        /**
+         * gets the encoder map
+         *
+         * @return the encoder map for encoding input
+         **/
+        getEncoderMap() {
+            return this.encoderMap;
+        }
+        /**
+         * gets the decoder map
+         *
+         * @return the decoder map for decoding output
+         **/
+        getDecoderMap() {
+            return this.decoderMap;
+        }
+        /**
+         * gets the target charset
+         *
+         * @return the target charset supported by snakecrypt
+         **/
+        getCharset() {
+            return "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&amp;'()*+,-./:;&lt;=>?@[\\]^_`{|}~ ".split(
+                "",
+            );
+        }
+    }
+    V1.SnakeCryptCodec = SnakeCryptCodec;
+})(V1 || (V1 = {}));
+</code></pre>
+                </article>
+            </section>
+        </div>
+
+        <nav>
+            <h2><a href="index.html">Home</a></h2>
+            <h3>Classes</h3>
+            <ul>
+                <li><a href="Codec.html">Codec</a></li>
+                <li><a href="SnakeCryptCodec.html">SnakeCryptCodec</a></li>
+            </ul>
+            <h3>Global</h3>
+            <ul>
+                <li><a href="global.html#SnakeCrypt">SnakeCrypt</a></li>
+            </ul>
+        </nav>
+
+        <br class="clear" />
+
+        <footer>
+            Documentation generated by
+            <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec
+            18 2026 18:42:58 GMT+1100 (Australian Eastern Daylight Time)
+        </footer>
+
+        <script>
+            prettyPrint();
+        </script>
+        <script src="scripts/linenumber.js"></script>
+    </body>
+</html>

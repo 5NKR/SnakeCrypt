@@ -1,5 +1,50 @@
 {
-  "dependencies": {
-    "typescript": "^7.0.2"
-  }
+    "name": "@5nkr/codec",
+    "version": "2.0.0",
+    "description": "Radix-like codec for ES6 webapp modules",
+    "license": "MIT",
+    "keywords": [
+        "snakecrypt",
+        "codec",
+        "radix",
+        "crypto",
+        "encoding",
+        "decoding",
+        "encryption",
+        "decryption"
+    ],
+    "files": [
+        "lib"
+    ],
+    "exports": {
+        ".": {
+            "default": "./lib/snakecrypt.js",
+            "types": "./lib/types/snakecrypt.d.ts"
+        },
+        "./v1": {
+            "default": "./lib/snakecrypt-v1.js",
+            "types": "./lib/types/snakecrypt-v1.d.ts"
+        },
+        "./v2": {
+            "default": "./lib/snakecrypt-v2.js",
+            "types": "./lib/types/snakecrypt-v2.d.ts"
+        },
+        "./lib/*": "./lib/*"
+    },
+    "devDependencies": {
+        "concurrently": "^10.1.0",
+        "eruda": "^3.4.3",
+        "jsdoc": "^4.0.5",
+        "jsdom": "^31.0.1",
+        "live-server": "^1.2.2",
+        "prettier": "^3.10.2",
+        "typescript": "^7.1.2"
+    },
+    "scripts": {
+        "test": "conc \"live-server --open=test\" \"tsc --watch\"",
+        "jsdoc": "rm -rf jsdoc && jsdoc lib -r -d jsdoc && prettier --write jsdoc",
+        "build": "rm -rf lib && tsc --pretty && prettier --write lib && npm run jsdoc",
+        "draft": "rm -rf dist && npm run build && mkdir dist && npm pack --pack-destination=dist",
+        "publish": "npm run build && npm publish --access public"
+    }
 }

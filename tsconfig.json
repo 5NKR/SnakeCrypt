@@ -1,11 +1,18 @@
 {
     "compilerOptions": {
-        "target": "es2017",
+        "strict": true,
+        "target": "es2022",
         "module": "esnext",
         "moduleResolution": "bundler",
-        "outDir": "./scripts",
+        "moduleDetection": "force",
         "rootDir": "./src",
-        "strict": true
+        "outDir": "./lib",
+        "declaration": true,
+        "declarationDir": "./lib/types",
+        "emitDeclarationOnly": false,
+        "noEmit": false
     },
-    "include": ["src"]
+    "include": [
+        "src"
+    ]
 }
