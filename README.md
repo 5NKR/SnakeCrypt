@@ -1,24 +1,28 @@
 # SnakeCrypt
 
-[![npm downloads](https://img.shields.io/npm/dt/@5nkr/codec?style=for-the-badge&color=8b0080&labelColor=000)](https://npmjs.com/@5nkr/codec)
+[![npm downloads](https://img.shields.io/npm/dt/@5nkr/snakecrypt?style=for-the-badge&color=8b0080&labelColor=000)](https://npmjs.com/@5nkr/snakecrypt)
 [![license](https://img.shields.io/github/license/5NKR/SnakeCrypt?style=for-the-badge&color=8b0080&labelColor=000)](https://github.com/5NKR/SnakeCrypt/blob/master/LICENSE)
 [![last commit](https://img.shields.io/github/last-commit/5NKR/SnakeCrypt?style=for-the-badge&color=8b0080&labelColor=000)](https://github.com/5NKR/SnakeCrypt/commits)
 [![open issues](https://img.shields.io/github/issues/5NKR/SnakeCrypt?style=for-the-badge&color=8b0080&labelColor=000)](https://github.com/5NKR/SnakeCrypt/issues)
 
 Custom radix based codec for `ES6` webapp modules
 
+- <a href="https://5nkr.github.io/SnakeCrypt">SnakeCrypt JSDoc ↗</a>
+- <a href="https://github.com/5NKR/SnakeCrypt">SnakeCrypt On GitHub ↗</a>
+- <a href="https://www.npmjs.com/package/@5nkr/snakecrypt">SnakeCrypt On NPM ↗</a>
+
 ## Installation
 
 Installing w npm:
 
 ```bash
-npm i @5nkr/codec
+npm i @5nkr/snakecrypt
 ```
 
 Or as a dev dependency:
 
 ```bash
-npm i -D @5nkr/codec
+npm i -D @5nkr/snakecrypt
 ```
 
 ## Usage
@@ -82,14 +86,15 @@ console.log(dataUrl); // 'data:text/plain;base64,NDA5NjA0MDk2Ly80MDk2NDA5NjAvLzQ
 
 Uninstalling w npm:
 ```sh
-npm rm @5nkr/codec
+npm rm @5nkr/snakecrypt
 ```
 
 ## Building
 
 Cloning the repo:
 ```sh
-git clone https://github.com/5NKR/SnakeCrypt.git snakecrypt && cd snakecrypt
+git clone https://github.com/5NKR/SnakeCrypt.git snakecrypt 
+cd snakecrypt 
 npm i
 ```
 
@@ -98,4 +103,4 @@ Building w npm:
 npm run draft
 ```
 
-The built tarball is written to `dist/5nkr-codec-<VERSION>.tgz`
+The built tarball is written to `dist/5nkr-snakecrypt-<VERSION>.tgz`

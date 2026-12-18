@@ -1,5 +1,5 @@
 {
-    "name": "@5nkr/codec",
+    "name": "@5nkr/snakecrypt",
     "version": "2.0.0",
     "description": "Radix-like codec for ES6 webapp modules",
     "license": "MIT",
